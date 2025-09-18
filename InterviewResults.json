@@ -1,0 +1,44 @@
+[
+   {
+      "Q": "What is AI?",
+      "A": "Telugu",
+      "Score": 7,
+      "Feedback": "Good, but can be more precise."
+   },
+   {
+      "Q": "Why did you choose AI?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   },
+   {
+      "Q": "What is NLP?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   },
+   {
+      "Q": "What is Java?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   },
+   {
+      "Q": "What is JVM?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   },
+   {
+      "Q": "What is JDK?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   },
+   {
+      "Q": "What is OOPS in Java?",
+      "A": "not answered",
+      "Score": 0,
+      "Feedback": "Speak clearly or revise basics."
+   }
+]

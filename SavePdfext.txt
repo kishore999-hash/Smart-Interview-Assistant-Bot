@@ -1,0 +1,32 @@
+Yanamadala Sree Sai Kishore
+Hyderabad, India goudkishore59@gmail.com 7032631783
+Education
+B.Tech in Computer Science Engineering Keshav Memorial Engineering College
+2022–2026 CGPA: 7.6
+Intermediate (MPC) Sri Chaitanya Junior College
+2020–2022 Percentage: 90%
+High School Bhashyam High School
+2019–2020 GPA: 10
+Skills
+Languages: C, Java, Python (Basic)
+Databases: MySQL, MongoDB (Basic)
+Web: HTML, CSS, JavaScript, MERN Stack (Basic)
+Projects
+To-Do List App
+•Built using JavaScript, Node.js, Express, and MongoDB.
+•CRUD operations with persistent MongoDB storage.
+Amazon Clone
+•Web UI clone using HTML and CSS.
+•Practiced responsive layout and e-commerce structure.
+Weather App (MERN)
+•Real-time weather data with city search.
+•Responsive design with optional user authentication.
+Notes App
+•React app with Local Storage version and MERN version.
+•Supports dark mode, search, multi-device sync.
+Payment Gateway Integration App
+•Stripe-based e-commerce checkout using MERN stack.
+•Handles cart, secure payments, real-time status.
+AI Chatbot using OpenAI API
+•Chat interface using React, Node.js, OpenAI API.
+•Includes login, dynamic responses, and chat history.
