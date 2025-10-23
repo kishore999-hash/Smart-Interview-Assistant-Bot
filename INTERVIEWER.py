@@ -11,7 +11,7 @@ from pdf2image import convert_from_path
 # Initialize engines
 engine = pyttsx3.init()
 recognizer = sr.Recognizer()
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\\tesseract.exe"
 
 # Question bank
 Domain = {
@@ -71,12 +71,10 @@ def extract_text(resumePath):
         for page in pdfReader.pages:
             if page.extract_text():
                 text += page.extract_text()
-
     if not text.strip():
         images = convert_from_path(resumePath)
         for image in images:
             text += pytesseract.image_to_string(image)
-
     return " ".join(text.split()).lower()
 
 def detect_topics(text):
@@ -88,10 +86,14 @@ def detect_topics(text):
 
 def score_answer(expected, given):
     fuzzScore = fuzz.partial_ratio(expected.lower(), given.lower())
-    if fuzzScore > 70: return 10, "Excellent answer!"
-    elif fuzzScore > 50: return 7, "Good, but can be more precise."
-    elif fuzzScore > 30: return 4, "Needs improvement, revise concepts."
-    else: return 1, "Incorrect or incomplete. Please study again."
+    if fuzzScore > 70:
+        return 10, "Excellent answer!"
+    elif fuzzScore > 50:
+        return 7, "Good, but can be more precise."
+    elif fuzzScore > 30:
+        return 4, "Needs improvement, revise concepts."
+    else:
+        return 1, "Incorrect or incomplete. Please study again."
 
 # ---- MAIN PROGRAM ----
 speak("Enter your domain: (AI / MERN / DBMS / Java / DevOps)")
@@ -105,7 +107,7 @@ extra_topics = detect_topics(resume_text)
 speak("Starting your interview...")
 
 QA = []
-questions = Domain.get(domain, [])  # domain questions
+questions = Domain.get(domain, [])
 answers = DomainAnswer.get(domain, [])
 
 # Add detected resume topics
@@ -118,10 +120,22 @@ for i, q in enumerate(questions):
     ans = listen()
 
     if ans == "not-heard":
-        QA.append({"Q": q, "A": "not answered", "Score": 0, "Feedback": "Speak clearly or revise basics."})
+        QA.append({
+            "Q": q,
+            "A": "not answered",
+            "Correct Answer": answers[i],
+            "Score": 0,
+            "Feedback": "Speak clearly or revise basics."
+        })
     else:
         scoreVal, feedback = score_answer(answers[i], ans)
-        QA.append({"Q": q, "A": ans, "Score": scoreVal, "Feedback": feedback})
+        QA.append({
+            "Q": q,
+            "A": ans,
+            "Correct Answer": answers[i],
+            "Score": scoreVal,
+            "Feedback": feedback
+        })
 
 # Save Results
 with open("InterviewResults.json", "w") as f:
@@ -131,7 +145,10 @@ with open("InterviewResults.json", "w") as f:
 print("\n--- Interview Results ---")
 for item in QA:
     print(f"Q: {item['Q']}")
-    print(f"A: {item['A']}")
-    print(f"Score: {item['Score']} / 10")
-    print(f"Feedback: {item['Feedback']}")
-    print("-" * 40)
+    print(f"Your Answer: {item['A']}")
+    print(f"✅ Correct Answer: {item['Correct Answer']}")
+    print(f"⭐ Score: {item['Score']} / 10")
+    print(f"💡 Feedback: {item['Feedback']}")
+    print("-" * 50)
+
+speak("Interview completed! Results saved in InterviewResults.json")
